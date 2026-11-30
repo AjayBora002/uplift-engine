@@ -1,0 +1,48 @@
+data:
+  raw_path: "data/raw/criteo-research-uplift-v2.1.csv.gz"
+  target: "conversion"
+  treatment: "treatment"
+  random_seed: 42
+  feature_columns:
+    - "f0"
+    - "f1"
+    - "f2"
+    - "f3"
+    - "f4"
+    - "f5"
+    - "f6"
+    - "f7"
+    - "f8"
+    - "f9"
+    - "f10"
+  test_size: 0.2
+  validation_size: 0.2
+  development_sample_rows: 1000000
+
+models:
+  random_state: 42
+  s_learner:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+  t_learner:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+  x_learner:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+  class_transformation:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+  causal_forest:
+    n_estimators: 300
+    min_samples_leaf: 20
+    max_depth: 10
+
+policy:
+  cost_per_contact: 2.0
+  profit_per_conversion: 40.0
+  default_budget: 100000.0
